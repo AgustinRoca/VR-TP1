@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 
@@ -11,14 +9,11 @@ public class TextController : MonoBehaviour
     public TextMesh text;
     private int points;
     private const float DISTANCE_FROM_CAMERA = 10f;
+    // Medidas de Ring.prefab: el hueco del aro va de -1.4 a 1.4 en x y de 0.2 a 3.2 en y, relativo al aro
     private const float WIDTH = 3f;
     private const float DEPTH = 0.2f;
-    private const float LEFT = (-WIDTH + DEPTH)/2;
-    private const float DOWN = (-WIDTH/2 + DEPTH)/2;
-    private const float UP = (WIDTH - DEPTH)/2;
-    private const float RIGHT = (WIDTH - DEPTH)/2;
     private const float EPSILON = 0.1f;
-    // Start is called before the first frame update
+
     void Start()
     {
         rings = GameObject.FindGameObjectsWithTag("Ring");
@@ -28,7 +23,6 @@ public class TextController : MonoBehaviour
 
     }
 
-    // Update is called once per frame
     void Update()
     {
         for(int i = 0; i<rings.Length; i++){
@@ -41,13 +35,14 @@ public class TextController : MonoBehaviour
                 }
             }
         }
-        transform.position = Camera.main.transform.position + new Vector3(DISTANCE_FROM_CAMERA*Camera.main.transform.forward.x, DISTANCE_FROM_CAMERA*Camera.main.transform.forward.y, DISTANCE_FROM_CAMERA*Camera.main.transform.forward.z);
-        transform.LookAt(Camera.main.transform);
-        transform.rotation = Quaternion.LookRotation(Camera.main.transform.forward);        
+        // El puntaje queda siempre delante de la cámara, mirando en la misma dirección
+        transform.position = Camera.main.transform.position + DISTANCE_FROM_CAMERA * Camera.main.transform.forward;
+        transform.rotation = Quaternion.LookRotation(Camera.main.transform.forward);
         text.text = "Points: " + points;
-        
+
     }
 
+    // Supone aros como Ring.prefab, sin rotar ni escalar: mirando hacia z
     static bool passThroughRing(GameObject cube, GameObject ring){
         float left = -(WIDTH - DEPTH)/2;
         float right = (WIDTH - DEPTH)/2;

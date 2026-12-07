@@ -29,6 +29,8 @@ de rojo a azul; un marcador queda siempre delante de la cámara. El diseño est�
 - `Unity Project/Assets/Prefabs/Ring.prefab`, `Colors/`: el aro y sus materiales.
 - `Unity Project/Assets/XR/`, `Assets/Plugins/Android/`: configuración de XR Plug-in Management y de la build Android.
 - `TP1 Speed VR Design.pdf`: documento de diseño entregado.
+- `.github/`: CI que compila los scripts contra las DLL de UnityEngine 2020.3.15f2 de la imagen del editor de
+  [GameCI](https://game.ci), sin abrir Unity (no hace falta licencia). No prueba el juego.
 
 ## Estado
 
