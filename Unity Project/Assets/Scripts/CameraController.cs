@@ -5,7 +5,6 @@ using UnityEngine;
 public class CameraController : MonoBehaviour
 {
     public GameObject cube;
-    private Vector3 offset;
 
     public float sensitivityX = 15F;
     public float sensitivityY = 15F;
